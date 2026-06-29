@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Médica e Dentária de Avelãs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: #1a2332; background: #fff; overflow-x: hidden; }
+
+    /* NAV */
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 32px; border-bottom: 0.5px solid #e0e6ef; background: #fff; position: sticky; top: 0; z-index: 10; }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 15px; color: #1B4F72; font-weight: 600; line-height: 1.2; }
+    .nav-logo span { display: block; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 300; color: #7a8fa8; letter-spacing: 0.08em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { text-decoration: none; font-size: 13px; color: #4a6278; font-weight: 400; }
+    .nav-cta { background: #1B4F72; color: #fff; border: none; padding: 9px 18px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; }
+
+    /* HERO */
+    .hero { padding: 64px 32px 56px; background: linear-gradient(135deg, #EBF4FB 0%, #F7FBFE 60%, #fff 100%); display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: #E8F4FD; color: #1B4F72; font-size: 11px; font-weight: 500; padding: 5px 12px; border-radius: 20px; margin-bottom: 18px; letter-spacing: 0.04em; }
+    .hero-badge::before { content: ''; width: 6px; height: 6px; background: #C9A84C; border-radius: 50%; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 600; color: #0D2E45; line-height: 1.25; margin-bottom: 16px; }
+    .hero p { font-size: 14px; color: #4a6278; line-height: 1.75; margin-bottom: 28px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary { background: #1B4F72; color: #fff; border: none; padding: 12px 22px; border-radius: 7px; font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-secondary { background: transparent; color: #1B4F72; border: 1.5px solid #1B4F72; padding: 12px 22px; border-radius: 7px; font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; }
+    .hero-card { background: #fff; border-radius: 16px; padding: 28px; box-shadow: 0 4px 32px rgba(27,79,114,0.10); border: 0.5px solid #d8e8f5; }
+    .hero-card-title { font-family: 'Playfair Display', serif; font-size: 15px; color: #1B4F72; margin-bottom: 18px; font-weight: 600; }
+    .schedule-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 0.5px solid #eef3f8; font-size: 12px; }
+    .schedule-row:last-child { border-bottom: none; }
+    .schedule-day { color: #7a8fa8; }
+    .schedule-time { color: #1a2332; font-weight: 500; }
+    .phone-cta { margin-top: 18px; padding: 12px 16px; background: #1B4F72; border-radius: 8px; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .phone-cta-text { color: #fff; }
+    .phone-cta-text small { font-size: 10px; opacity: 0.75; display: block; }
+    .phone-cta-text strong { font-size: 14px; }
+
+    /* ESPECIALIDADES */
+    .section { padding: 52px 32px; }
+    .section-label { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #C9A84C; margin-bottom: 8px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 26px; color: #0D2E45; font-weight: 600; margin-bottom: 10px; }
+    .section-sub { font-size: 13px; color: #7a8fa8; line-height: 1.65; margin-bottom: 36px; max-width: 520px; }
+    .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+    .spec-card { background: #F7FBFE; border: 0.5px solid #d0e5f5; border-radius: 12px; padding: 22px 18px; }
+    .spec-icon { font-size: 26px; margin-bottom: 12px; }
+    .spec-title { font-size: 14px; font-weight: 500; color: #1B4F72; margin-bottom: 5px; }
+    .spec-desc { font-size: 12px; color: #7a8fa8; line-height: 1.55; }
+
+    /* PORQUÊ */
+    .why { padding: 52px 32px; background: #0D2E45; }
+    .why .section-label { color: #C9A84C; }
+    .why .section-title { color: #fff; }
+    .why .section-sub { color: #90aec7; }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .why-card { background: rgba(255,255,255,0.05); border: 0.5px solid rgba(255,255,255,0.10); border-radius: 12px; padding: 22px 18px; }
+    .why-num { font-family: 'Playfair Display', serif; font-size: 32px; color: #C9A84C; font-weight: 600; line-height: 1; margin-bottom: 8px; }
+    .why-title { font-size: 13px; font-weight: 500; color: #E0EEF8; margin-bottom: 5px; }
+    .why-desc { font-size: 12px; color: #7a9ab8; line-height: 1.55; }
+    .gold-line { width: 40px; height: 3px; background: #C9A84C; border-radius: 2px; margin-bottom: 24px; }
+
+    /* LOCALIZAÇÃO */
+    .location { padding: 52px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .location-info p { font-size: 13px; color: #4a6278; line-height: 1.75; margin-bottom: 18px; }
+    .info-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .info-icon { width: 34px; height: 34px; background: #EBF4FB; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #1B4F72; font-size: 16px; }
+    .info-text strong { font-size: 13px; color: #1a2332; display: block; margin-bottom: 2px; }
+    .info-text span { font-size: 12px; color: #7a8fa8; }
+    .map-link { display: block; background: #EBF4FB; border-radius: 14px; border: 0.5px solid #d0e5f5; height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; text-decoration: none; }
+    .map-link span.map-emoji { font-size: 32px; }
+    .map-link p { font-size: 13px; color: #1B4F72; font-weight: 500; }
+    .map-link small { font-size: 11px; color: #7a8fa8; }
+
+    /* FOOTER */
+    .footer { background: #071B2A; padding: 36px 32px 24px; }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 0.5px solid rgba(255,255,255,0.08); }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 16px; color: #E0EEF8; font-weight: 600; }
+    .footer-logo span { display: block; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 300; color: #4a6278; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 3px; }
+    .footer-tagline { font-size: 12px; color: #4a6278; max-width: 200px; line-height: 1.6; }
+    .footer-bottom { font-size: 11px; color: #334a5e; text-align: center; }
+
+    @media (max-width: 640px) {
+      .hero { grid-template-columns: 1fr; padding: 40px 20px; }
+      .location { grid-template-columns: 1fr; padding: 40px 20px; }
+      .nav-links { display: none; }
+      .section { padding: 40px 20px; }
+      .why { padding: 40px 20px; }
+      .footer-top { flex-direction: column; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-logo">
+      Clínica de Avelãs
+      <span>Médica &amp; Dentária</span>
+    </div>
+    <div class="nav-links">
+      <a href="#especialidades">Especialidades</a>
+      <a href="#porque">Porquê nós</a>
+      <a href="#localizacao">Localização</a>
+    </div>
+    <a href="tel:234661034" class="nav-cta">Marcar consulta</a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="hero-badge">Clínica local de confiança · Avelãs de Caminho</div>
+      <h1>A sua saúde, perto de si</h1>
+      <p>Medicina geral e medicina dentária num único espaço. Atendimento personalizado para toda a família, na sua aldeia.</p>
+      <div class="hero-btns">
+        <a href="tel:234661034" class="btn-primary">Ligar agora</a>
+        <a href="#especialidades" class="btn-secondary">Ver especialidades</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">Horário de funcionamento</div>
+      <div class="schedule-row"><span class="schedule-day">Segunda-feira</span><span class="schedule-time">09:00 – 18:30</span></div>
+      <div class="schedule-row"><span class="schedule-day">Terça-feira</span><span class="schedule-time">14:30 – 18:30</span></div>
+      <div class="schedule-row"><span class="schedule-day">Quarta-feira</span><span class="schedule-time">09:00 – 18:30</span></div>
+      <div class="schedule-row"><span class="schedule-day">Quinta-feira</span><span class="schedule-time">14:30 – 18:30</span></div>
+      <div class="schedule-row"><span class="schedule-day">Sexta-feira</span><span class="schedule-time">09:00 – 17:00</span></div>
+      <div class="schedule-row"><span class="schedule-day">Sábado / Domingo</span><span class="schedule-time" style="color:#7a8fa8;">Encerrado</span></div>
+      <a href="tel:234661034" class="phone-cta">
+        <i class="ti ti-phone" style="color:#C9A84C; font-size:20px;"></i>
+        <div class="phone-cta-text">
+          <small>Ligar agora</small>
+          <strong>234 661 034</strong>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="especialidades">
+    <div class="section-label">O que tratamos</div>
+    <h2 class="section-title">Especialidades disponíveis</h2>
+    <p class="section-sub">Cuidamos da sua saúde geral e da saúde oral com uma equipa experiente e um atendimento próximo.</p>
+    <div class="specs-grid">
+      <div class="spec-card"><div class="spec-icon">🩺</div><div class="spec-title">Medicina Geral</div><div class="spec-desc">Consultas de clínica geral, acompanhamento de doenças crónicas e exames de rotina.</div></div>
+      <div class="spec-card"><div class="spec-icon">🦷</div><div class="spec-title">Medicina Dentária</div><div class="spec-desc">Consultas de higiene oral, conservadora, extrações e tratamentos dentários.</div></div>
+      <div class="spec-card"><div class="spec-icon">👨‍👩‍👧</div><div class="spec-title">Saúde Familiar</div><div class="spec-desc">Acompanhamento para todas as idades, desde crianças a idosos.</div></div>
+      <div class="spec-card"><div class="spec-icon">📋</div><div class="spec-title">Check-up e Análises</div><div class="spec-desc">Avaliações periódicas de saúde e orientação para exames complementares.</div></div>
+    </div>
+  </section>
+
+  <section class="why" id="porque">
+    <div class="section-label">Porquê escolher-nos</div>
+    <h2 class="section-title">Uma clínica com raízes locais</h2>
+    <p class="section-sub">Ao serviço da comunidade de Avelãs e arredores, com uma equipa que conhece os seus pacientes pelo nome.</p>
+    <div class="gold-line"></div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-num">+20</div><div class="why-title">Anos de experiência</div><div class="why-desc">Uma clínica com tradição e confiança na região de Anadia.</div></div>
+      <div class="why-card"><div class="why-num">2</div><div class="why-title">Especialidades no mesmo espaço</div><div class="why-desc">Medicina geral e dentária — não precisa de se deslocar.</div></div>
+      <div class="why-card"><div class="why-num">★</div><div class="why-title">Atendimento personalizado</div><div class="why-desc">Somos uma clínica de proximidade. Aqui é sempre bem recebido.</div></div>
+      <div class="why-card"><div class="why-num">🅿</div><div class="why-title">Fácil acesso</div><div class="why-desc">Localização central em Avelãs de Caminho, com acesso rápido.</div></div>
+    </div>
+  </section>
+
+  <section class="location" id="localizacao">
+    <div class="location-info">
+      <div class="section-label">Como chegar</div>
+      <h2 class="section-title">Encontre-nos em Avelãs</h2>
+      <p>Estamos situados no centro de Avelãs de Caminho, de fácil acesso a partir de Anadia e das aldeias vizinhas.</p>
+      <div class="info-row">
+        <div class="info-icon"><i class="ti ti-map-pin"></i></div>
+        <div class="info-text"><strong>Morada</strong><span>R. de Santo António 27, 3780-351 Avelãs de Caminho</span></div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon"><i class="ti ti-phone"></i></div>
+        <div class="info-text"><strong>Telefone</strong><span>234 661 034</span></div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon"><i class="ti ti-clock"></i></div>
+        <div class="info-text"><strong>Horário</strong><span>Seg / Qua / Sex: manhã e tarde · Ter / Qui: tarde</span></div>
+      </div>
+    </div>
+    <a href="https://www.google.com/maps/search/R.+de+Santo+António+27,+3780-351+Avelãs+de+Caminho" target="_blank" class="map-link">
+      <span class="map-emoji">🗺️</span>
+      <p>Ver no Google Maps</p>
+      <small>R. de Santo António 27 · Avelãs de Caminho</small>
+    </a>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-logo">Clínica de Avelãs <span>Médica &amp; Dentária</span></div>
+      <div class="footer-tagline">Cuidados de saúde de proximidade para toda a família.</div>
+    </div>
+    <div class="footer-bottom">© 2025 Clínica Médica e Dentária de Avelãs · 234 661 034 · R. de Santo António 27, Avelãs de Caminho</div>
+  </footer>
+
+</body>
+</html>
